@@ -1,13 +1,13 @@
 {
   "feed": 1,
   "channel": "tester",
-  "build": 368,
-  "notes": "OTA test build",
+  "build": 369,
+  "notes": "Check for updates in Settings, Manual update, a download progress bar",
   "files": {
     "android-arm64": {
-      "url": "https://github.com/hankh92/atheria-releases/releases/download/build-368/atheria-studio-build368-android-arm64.apk",
-      "size": 200888274,
-      "sha256": "5ed4e88372bf228093dfd6ba7d156a2786627239e5c93d6c8396875b258461cc"
+      "url": "https://github.com/hankh92/atheria-releases/releases/download/build-369/atheria-studio-build369-android-arm64.apk",
+      "size": 200921042,
+      "sha256": "04e3ca8aecb08dd0d824e0c059f1f1d6f68ce70c0235d86be15e5b00a39abcc2"
     }
   }
 }

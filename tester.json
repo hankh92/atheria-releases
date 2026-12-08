@@ -1,13 +1,13 @@
 {
   "feed": 1,
   "channel": "tester",
-  "build": 369,
-  "notes": "Check for updates in Settings, Manual update, a download progress bar",
+  "build": 370,
+  "notes": "The new update prompt and the Check for updates icon",
   "files": {
     "android-arm64": {
-      "url": "https://github.com/hankh92/atheria-releases/releases/download/build-369/atheria-studio-build369-android-arm64.apk",
+      "url": "https://github.com/hankh92/atheria-releases/releases/download/build-370/atheria-studio-build370-android-arm64.apk",
       "size": 200921042,
-      "sha256": "04e3ca8aecb08dd0d824e0c059f1f1d6f68ce70c0235d86be15e5b00a39abcc2"
+      "sha256": "5f29940266fe1f1b577ea280b2bbe693397c40292c8aefcc0cb1fefd8aba0dc2"
     }
   }
 }

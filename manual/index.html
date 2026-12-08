@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Atheria Studio User Manual</title>
+<link rel="icon" href="img/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter:opsz,wght@14..32,400..700&display=swap" rel="stylesheet">
+<style>
+/* VOICE  a product manual for listeners: calm, exact, written in the app's own words
+   IDEA   the printed manual in the box of a hi-fi component: numbered parts on a photo of the front panel
+   PICTURE the real window with numbered callouts; every section carries the app's own screenshots
+   COLOUR the app's tokens: graphite ground, amber accent (the output window's ink), Chord rate-light colours as chips
+   TYPE   Inter for text, IBM Plex Mono only for readouts (taps, rates)
+   LAYOUT title and lead over the full-width window picture; text beside its picture below, stacked under 760px */
+:root{color-scheme:light dark;
+--bg:light-dark(#F6F7F8,#111214);--surface:light-dark(#FFFFFF,#17181B);--sunken:light-dark(#EAECEE,#0B0C0E);
+--line:light-dark(#DCDFE3,#2A2D33);--ink:light-dark(#15171A,#E8E9EB);--ink2:light-dark(#454A51,#A3A7AE);
+--accent:light-dark(#C27405,#F0A63C);--accent-text:light-dark(#8A5100,#F5B250);--accent-soft:light-dark(#FBEAD2,#382A16);
+--new:light-dark(#16884A,#40DC82);--win:#141518;--win-text:#F5B250;
+--sans:"Segoe UI Variable Text","Segoe UI",Inter,system-ui,sans-serif;--mono:"IBM Plex Mono",ui-monospace,Consolas,monospace}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--sans);overflow-x:clip}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--accent-text)}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(4vw,16px)}
+header{padding:clamp(28px,4vw,56px) 0 20px}
+.brand{display:flex;align-items:center;gap:12px;color:var(--ink2);font-size:15px}
+.brand img{width:40px;height:40px;border-radius:9px}
+h1{font-size:clamp(34px,5vw,52px);line-height:1.05;letter-spacing:-.02em;margin:18px 0 12px;text-wrap:balance}
+.lead{font-size:18px;max-width:68ch;color:var(--ink2);margin:0}
+.meta{font-size:14px;color:var(--ink2);margin-top:12px}
+.hero{position:relative;margin:26px 0 10px;border-radius:12px;overflow:hidden;border:1px solid var(--line);background:var(--win)}
+.pin{position:absolute;width:30px;height:30px;margin:-15px 0 0 -15px;border-radius:50%;background:var(--accent);color:#140F08;font:600 15px/30px var(--sans);text-align:center;box-shadow:0 0 0 3px rgba(0,0,0,.45)}
+.parts{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:8px 20px;margin:14px 0 0;padding:0;list-style:none;font-size:15px}
+.parts li{display:flex;gap:10px}
+.parts b.n{flex:none;width:24px;height:24px;border-radius:50%;background:var(--accent);color:#140F08;font-size:13px;line-height:24px;text-align:center}
+nav.toc{position:sticky;top:0;z-index:5;background:color-mix(in oklab,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav.toc .wrap{display:flex;gap:4px;overflow-x:auto;padding-block:8px;scrollbar-width:thin}
+nav.toc a{flex:none;text-decoration:none;color:var(--ink2);font-size:14px;padding:8px 12px;border-radius:8px}
+nav.toc a:hover,nav.toc a:focus-visible{background:var(--sunken);color:var(--ink)}
+section{padding:clamp(30px,4vw,56px) 0;border-bottom:1px solid var(--line)}
+h2{font-size:clamp(26px,3vw,34px);line-height:1.1;letter-spacing:-.015em;margin:0 0 10px}
+h3{font-size:19px;margin:28px 0 6px}
+p{margin:0 0 12px;max-width:72ch}
+ul.plain{margin:0 0 12px;padding-left:20px;max-width:72ch}
+ul.plain li{margin:4px 0}
+.row{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(18px,3vw,40px);align-items:start;margin-top:22px}
+.row.flip{grid-template-columns:minmax(0,7fr) minmax(0,5fr)}
+.row.flip>figure{order:-1}
+.row.half{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+figure{margin:0}
+figure .shot{border-radius:10px;overflow:hidden;border:1px solid var(--line);background:var(--surface)}
+figcaption{font-size:14px;color:var(--ink2);margin-top:8px}
+.tag{display:inline-block;font-size:12px;font-weight:600;padding:1px 7px;border-radius:999px;vertical-align:2px;margin-left:4px}
+.tag.new{background:color-mix(in oklab,var(--new) 18%,transparent);color:var(--new)}
+.tag.real{background:var(--accent-soft);color:var(--accent-text)}
+.grid{display:grid;gap:16px;margin-top:20px}
+.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.g6{grid-template-columns:repeat(6,minmax(0,1fr))}
+.phone .shot{border-radius:18px}
+.scroll{overflow-x:auto;margin:14px 0}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:13px;color:var(--ink2);font-weight:600}
+td.k,code,.mono{font-family:var(--mono);font-size:14px}
+kbd{font:500 13px var(--mono);border:1px solid var(--line);border-bottom-width:2px;border-radius:5px;padding:1px 6px;background:var(--surface);white-space:nowrap}
+.chip{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.chip i{width:11px;height:11px;border-radius:50%;display:inline-block;border:1px solid rgba(0,0,0,.25)}
+.note{background:var(--accent-soft);border-radius:10px;padding:12px 16px;font-size:15px;max-width:none;margin:16px 0}
+.newlist{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px 24px;padding:0;list-style:none;margin:16px 0 0}
+.newlist li{padding:10px 0;border-top:1px solid var(--line);font-size:15px}
+.newlist b{display:block;font-size:16px}
+.dk{display:none}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .dk{display:block}:root:not([data-theme=light]) .lt{display:none}}
+:root[data-theme=dark] .dk{display:block}
+:root[data-theme=dark] .lt{display:none}
+footer{padding:28px 0 48px;font-size:14px;color:var(--ink2)}
+@media (max-width:900px){.g6{grid-template-columns:repeat(3,minmax(0,1fr))}.g4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:760px){.row,.row.flip,.row.half{grid-template-columns:minmax(0,1fr)}.row.flip>figure{order:0}.g3{grid-template-columns:repeat(2,minmax(0,1fr))}.pin{width:22px;height:22px;margin:-11px 0 0 -11px;font-size:12px;line-height:22px}}
+@media (max-width:600px){table{font-size:13px}th,td{padding:6px 5px}.g2{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<header class="wrap">
+  <div class="brand"><img src="img/icon.svg" alt="">Atheria Studio 2.0 · Windows and Android</div>
+  <h1>Atheria Studio user manual</h1>
+  <p class="lead">How to play your music through Atheria Studio's sound engine: the library, the Playing page and its decks, the seven-stage sound chain, output to a DAC or a Wi-Fi player, the looks, and the Android app. Every picture is the app itself.</p>
+  <p class="meta">Edition of 5 December 2026, written from the app's current code. Pictures marked <span class="tag real">Real</span> were captured on a listener's PC or phone; the others were drawn by the app's own screenshot tests from today's code, with sample albums.</p>
+  <figure class="hero">
+    <img src="img/tour-playing-dark.webp" alt="The Atheria Studio window in the Dark theme, Playing page with the Vinyl cover style" width="1600" height="900">
+    <span class="pin" style="left:24%;top:2.6%">1</span>
+    <span class="pin" style="left:16.5%;top:64%">2</span>
+    <span class="pin" style="left:30%;top:18%">3</span>
+    <span class="pin" style="left:75%;top:18%">4</span>
+    <span class="pin" style="left:36%;top:89%">5</span>
+    <span class="pin" style="left:62%;top:98%">6</span>
+  </figure>
+  <ul class="parts">
+    <li><b class="n">1</b><span><b>Title bar</b>: Back, the pane toggle, the build number (What's new) and Search the library.</span></li>
+    <li><b class="n">2</b><span><b>Navigation pane</b>: the library's views, Playing, Sound Personalization, Headphone EQ, and Settings at its foot.</span></li>
+    <li><b class="n">3</b><span><b>The page</b>: here Playing, with the cover drawn as a turning record.</span></li>
+    <li><b class="n">4</b><span><b>Now playing card</b>: time, tap, the DAC's rate light and the delivery verdict.</span></li>
+    <li><b class="n">5</b><span><b>Front panel</b>: cover, transport, seek bar, Shuffle, Repeat, the output window and Queue.</span></li>
+    <li><b class="n">6</b><span><b>Meter bridge</b>: status line, CPU, buffer, ring, dropouts and late callbacks.</span></li>
+  </ul>
+</header>
+
+<nav class="toc" aria-label="Sections"><div class="wrap">
+  <a href="#new">New</a><a href="#start">Getting started</a><a href="#window">The window</a><a href="#library">Library</a><a href="#home">Home</a><a href="#covers">Online covers</a><a href="#playing">Playing</a><a href="#queue">Queue</a><a href="#sound">Sound</a><a href="#output">Output</a><a href="#look">Appearance</a><a href="#mini">Mini player</a><a href="#link">Phone link</a><a href="#android">Android</a><a href="#settings">Settings map</a><a href="#help">Troubleshooting</a>
+</div></nav>
+
+<main class="wrap">
+
+<section id="new">
+  <h2>New in this edition</h2>
+  <p>The last manual was written on 30 November. Since then more than sixty changes have landed; these are the ones you will see.</p>
+  <ul class="newlist">
+    <li><b>Nine cover styles on Playing</b>Vinyl, Sleeve and vinyl, CD, Full cover, Photo prints, Open reel, Cassette and Portable CD, beside the plain Cover. <a href="#playing">Playing</a></li>
+    <li><b>Tape hiss and vinyl surface</b>Optional deck noise made by the engine, with a key on the deck and fine levels in Settings. <a href="#noise">Deck noise</a></li>
+    <li><b>Open reel VU meters</b>The needles move with the music, and the album's cover is printed on both turning hubs.</li>
+    <li><b>Waveform seek bar</b>A fine 960-slice waveform on a wide seek bar, for local and cloud tracks, with a time bubble over it.</li>
+    <li><b>Wide cover, Shuffle and Repeat beside the keys</b>On the Playing page; the artist opens its page and "from album" opens the album.</li>
+    <li><b>Queue with covers on one line</b>Every Queue row shows a cover; a mixed queue shows each track and its album on one line. <a href="#queue">Queue</a></li>
+    <li><b>Appearance</b>Settings › Look is now Appearance: a Theme Accent per theme, a Materials surface, Classic or Hi-fi front panel and Interface size. <a href="#look">Appearance</a></li>
+    <li><b>Small screens</b>The window fits down to 1150 × 640 and works on 1366 × 768 and 1280 × 720 screens.</li>
+    <li><b>Wi-Fi players get level meters</b>The engine measures what it sends, so the true-peak meters work for a Wi-Fi player too.</li>
+    <li><b>Home and Edit Home</b>A step-by-step guide to choosing, ordering and sharing Home's sections. <a href="#home">Home</a></li>
+    <li><b>Find album covers online</b>A step-by-step guide to Find cover online, Choose cover and Find all. <a href="#covers">Online covers</a></li>
+    <li><b>Continue on other devices</b>Home shows what your phone or another PC was playing, with Play here. <a href="#continue">Continue</a></li>
+    <li><b>On the phone</b>Gapless, Audiophile Home, a Sleep timer in the side panel, Interface size, themed widgets, a name for your DAC, and a choice of favourite icon. <a href="#android">Android</a></li>
+    <li><b>Removed</b>Convert to disk is gone from the Sound page; the command line's <code>convert</code> remains.</li>
+  </ul>
+</section>
+
+<section id="start">
+  <h2>Getting started</h2>
+  <div class="row half">
+    <div>
+      <h3>Windows</h3>
+      <p>Unzip the tester package anywhere and double-click <code>atheria-studio.exe</code>; nothing is installed. You need 64-bit Windows 10 or 11, a CPU with SSE4.2 and OpenGL graphics. DSD over DoP needs your DAC's ASIO driver.</p>
+      <p>The window opens at 1600 × 900, fitted to your screen. Open <b>Settings › Library &amp; folders</b> and press <b>Add music folder…</b>; Atheria reads the tags and never changes your files.</p>
+      <p>A tester build stops at its expiry date. In its last three days it says so once a day.</p>
+    </div>
+    <div>
+      <h3>Android</h3>
+      <p>The app runs on 64-bit ARM phones and players with Android 10 or later. Test builds are installed with adb; it is not on Google Play yet. A numbered test build stops after 7 days, with 7 more days of grace when offline.</p>
+      <p>On first start, pick your music folders. Google Drive and OneDrive can be added in <b>Settings › Library &amp; folders</b>.</p>
+      <p>To control your PC from the phone, see <a href="#link">PC &amp; phone link</a>.</p>
+    </div>
+  </div>
+</section>
+
+<section id="window">
+  <h2>The window</h2>
+  <p>Every page shares the title bar, the navigation pane, the front panel and the meter bridge. Close the pane to a rail of icons with the toggle in the title bar; in a narrow window it folds by itself.</p>
+  <h3>Front panel</h3>
+  <figure><div class="shot"><img class="lt" src="img/front-panel-white.webp" alt="Front panel in the Hi-fi look, White theme" loading="lazy"><img class="dk" src="img/front-panel-dark.webp" alt="Front panel in the Hi-fi look, Dark theme" loading="lazy"></div>
+  <figcaption>The front panel in its Hi-fi look: solid keys and one output display with a level meter. Choose Classic or Hi-fi in Settings › Appearance.</figcaption></figure>
+  <ul class="plain">
+    <li><b>Left</b>: the cover and track. Right-click the cover for its cover style.</li>
+    <li><b>Middle</b>: Shuffle, Previous, Play/Stop, Next, Repeat (queue or one track) and the seek bar. Hover the bar for a time bubble; drag to seek.</li>
+    <li><b>Right</b>: the output window shows the tap, what is streamed, the DAC's rate with its rate light, and a verdict lamp: <b>Bit-perfect</b>, <b>Bit-exact</b>, <b>Adapted</b>, <b>Mixed by Windows</b> or <b>Refused</b>. Click the tap badge for the <a href="#tapmenu">quick tap menu</a>, the device name to change output, and <b>Queue</b> to open the Queue.</li>
+  </ul>
+  <h3>Keyboard</h3>
+  <div class="scroll"><table>
+    <thead><tr><th>Key</th><th>What it does</th></tr></thead>
+    <tbody>
+      <tr><td><kbd>Space</kbd></td><td>Play or stop</td></tr>
+      <tr><td><kbd>←</kbd> <kbd>→</kbd></td><td>Seek 5 seconds back or ahead</td></tr>
+      <tr><td><kbd>PgUp</kbd> <kbd>PgDn</kbd></td><td>Previous or next track</td></tr>
+      <tr><td><kbd>C</kbd> (hold)</td><td>Hold to compare: hear the music without the chain, at the same loudness</td></tr>
+      <tr><td><kbd>Ctrl</kbd>+<kbd>M</kbd></td><td>Switch to the mini player and back</td></tr>
+      <tr><td><kbd>Alt</kbd>+<kbd>←</kbd>, mouse Back</td><td>Back to the page before</td></tr>
+    </tbody>
+  </table></div>
+  <p>The keyboard's media keys, Windows' media pop-up and the buttons under the taskbar thumbnail also work.</p>
+</section>
+
+<section id="library">
+  <h2>Library</h2>
+  <p>Home, Albums, Artists, Tracks, Composers, Works, Performers, Genres, Labels, Folders, Tags, History and Playlists are in the navigation pane. Music can come from folders on this PC, network shares, and Google Drive or OneDrive; an album kept both here and in the cloud shows as one card.</p>
+  <figure style="margin-top:20px"><div class="shot"><img src="img/real-home.webp" alt="Home page with library figures, quick play, moods and recently added albums" loading="lazy"></div>
+  <figcaption><span class="tag real">Real</span> Home on a library of 803 albums from this PC and Google Drive: library figures, Quick play, For moments (Focus, Relax, Working, Studying, Sleep) and Recently added. <b>Edit Home</b> picks what it shows: see <a href="#home">Home and Edit Home</a>.</figcaption></figure>
+  <figure style="margin-top:24px"><div class="shot"><img src="img/real-albums.webp" alt="Albums grid with real album covers" loading="lazy"></div>
+  <figcaption><span class="tag real">Real</span> Albums. Sort, Focus (such as CUE albums or Hi-res) and Shuffle sit above the grid; covers ahead of the scroll are read while the grid rests.</figcaption></figure>
+  <div class="row">
+    <div>
+      <h3>Album covers</h3>
+      <p>An album's cover is a cover-named picture, AlbumArt, a picture named as its folder, or the folder's only picture. A cloud track with no picture of its own shows its album's cover everywhere: the Queue, the front panel and Playing.</p>
+      <p>Albums with no cover can get one from the internet. The steps are in <a href="#covers">Find album covers online</a>, below.</p>
+    </div>
+    <figure><div class="shot"><img class="lt" src="img/covers-chooser-white.webp" alt="Choose cover window with three candidates" loading="lazy"><img class="dk" src="img/covers-chooser-dark.webp" alt="Choose cover window with three candidates, dark" loading="lazy"></div>
+    <figcaption>Choose cover: three candidates with their year, country, tracks and format, or <b>None of these</b>.</figcaption></figure>
+  </div>
+  <h3>Cloud drives, shares and CUE albums</h3>
+  <ul class="plain">
+    <li><b>Google Drive and OneDrive</b> are read by the app itself, read-only, with your own sign-in. FLAC and WAV play as they arrive; keep played tracks up to a size you choose, or keep nothing. A cloud album's folder line starts with the cloud icon and its path from the drive's name.</li>
+    <li><b>Network shares</b> and folders synced by OneDrive, Dropbox, iCloud Drive or Box work as library folders. A share that drops never freezes the window.</li>
+    <li><b>CUE albums</b>: a one-file album with a <code>.cue</code> sheet lists and plays as its tracks. An old sheet whose names cannot be read gets a <b>Read as</b> language choice (Chinese, Japanese, Korean and more).</li>
+    <li><b>Wander</b> plays on with a similar album when the queue ends.</li>
+  </ul>
+  <h3 id="continue">Continue on other devices <span class="tag new">New</span></h3>
+  <p>In <b>Settings › Library &amp; folders › Other devices</b>, off until you turn it on. This PC keeps a small note of what it plays in your own Google Drive (hidden app data) or OneDrive (the app's folder). Home then shows <b>Continue from</b> your phone or another PC, with <b>Play here</b> to play this PC's copy from that track. Allow each place with <b>Allow notes…</b>; stop it with <b>Stop notes here</b>.</p>
+</section>
+
+<section id="home">
+  <h2>Home and Edit Home</h2>
+  <p>Home is the first page, made of sections you choose and order. Each device keeps its own Home, and nothing about it leaves the PC unless you save it to a file. Open <b>Edit Home</b> to change it: every change shows on Home at once, with no OK or Cancel.</p>
+
+  <h3>What Home shows</h3>
+  <div class="row">
+    <div class="scroll" style="margin:0"><table>
+      <thead><tr><th>Section</th><th>What it holds</th></tr></thead>
+      <tbody>
+        <tr><td>Your library</td><td>Counts of albums, artists, tracks, composers, works, performers, genres, labels and plays, with Library at a glance, Listening stats and Library Maintenance (PC only)</td></tr>
+        <tr><td>Continue listening</td><td>Where you left off on this device, with Play</td></tr>
+        <tr><td>Continue from another device</td><td>What your phone or another PC was playing, with <b>Play here</b> (see <a href="#continue">Continue</a>)</td></tr>
+        <tr><td>Quick play</td><td>Up to four keys: Shuffle favourites, Shuffle library, New arrivals, Rediscover, Top tracks mix</td></tr>
+        <tr><td>For moments</td><td>Focus, Relax, Working, Studying and Sleep, made from your genres and shuffled</td></tr>
+        <tr><td>Album rows</td><td>Recently played, Recently added, Most played, Favourites, Never played, Not played for a year, Favourites not played lately</td></tr>
+        <tr><td>Your top tracks</td><td>This month's five most played tracks, else all time's</td></tr>
+        <tr><td>Favourite artists</td><td>A row of the artists you marked</td></tr>
+      </tbody>
+    </table></div>
+    <figure><div class="shot"><img class="lt" src="img/home-personalized-light.webp" alt="Home in the Personalized layout, White" loading="lazy"><img class="dk" src="img/home-personalized-dark.webp" alt="Home in the Personalized layout, Dark" loading="lazy"></div><figcaption>Home, Personalized: Your library, Continue, Quick play, For moments, Recently played, top tracks and favourite artists.</figcaption></figure>
+  </div>
+
+  <h3>Personalize Home, step by step</h3>
+  <div class="row flip" style="grid-template-columns:minmax(0,7fr) minmax(0,4fr)">
+    <ol class="plain" style="padding-left:22px;max-width:72ch">
+      <li><b>Open Edit Home.</b> On the PC press <b>Edit Home</b> in Home's title row; a panel opens on the right with Home still in view. On the phone tap <b>⋮ › Edit Home</b> on Home.</li>
+      <li><b>Start from a preset.</b> <b>Classic</b> (albums first, as Home was), <b>Personalized</b> (tracks, artists and mixes, the first start's layout) or <b>Quick play</b> (shuffles first, then your rows). On the phone, <b>Audiophile</b> puts a Signal path card first, then Hi-Res, DSD, Best dynamic range and CUE album rows; on the PC it shows "Coming". A preset replaces the list and the row style; your Quick play keys stay.</li>
+      <li><b>Pick the album row style.</b> PC: One row, Two rows, List or Sideways. Phone: Grid of 4, Grid of 6, List or Carousel. One style applies to every album row.</li>
+      <li><b>Show, hide and reorder sections.</b> Each section has a switch. To move one, drag its handle (on the phone, hold the handle, then drag); an amber line shows where it lands. On the PC <kbd>Alt</kbd>+<kbd>↑</kbd> / <kbd>Alt</kbd>+<kbd>↓</kbd> or the row's right-click <b>Move up</b> / <b>Move down</b> do the same. A hidden section stays in the list, greyed.</li>
+      <li><b>Choose the Quick play keys.</b> While Quick play is shown, tick 1 to 4 kinds; Home shows them in the order you ticked them.</li>
+      <li><b>Add a section</b> brings back a hidden one. <b>Reset</b> returns to the first start's layout.</li>
+      <li><b>Move a layout between devices.</b> <b>Save to a file…</b> writes <code>atheria-home-layout.txt</code>; <b>Load…</b> on the other device reads it. The phone and the PC read each other's files, each taking its nearest row style.</li>
+      <li>Close the panel with <b>×</b> or <kbd>Esc</kbd>. Everything is already kept.</li>
+    </ol>
+    <figure><div class="shot"><img class="lt" src="img/home-edit-panel-light.webp" alt="Edit Home panel, White" loading="lazy"><img class="dk" src="img/home-edit-panel-dark.webp" alt="Edit Home panel, Dark" loading="lazy"></div><figcaption>Edit Home on the PC: Start from, Album rows, and the sections with their handles and switches.</figcaption></figure>
+  </div>
+  <div class="grid g2">
+    <figure><div class="shot"><img class="lt" src="img/home-classic-light.webp" alt="Home in the Classic layout, White" loading="lazy"><img class="dk" src="img/home-classic-dark.webp" alt="Home in the Classic layout, Dark" loading="lazy"></div><figcaption>The Classic preset: album rows first.</figcaption></figure>
+    <figure><div class="shot"><img class="lt" src="img/home-edit-light.webp" alt="Home with the Edit Home panel open, White" loading="lazy"><img class="dk" src="img/home-edit-dark.webp" alt="Home with the Edit Home panel open, Dark" loading="lazy"></div><figcaption>Edit Home open over Home: each change shows behind it at once.</figcaption></figure>
+  </div>
+</section>
+
+<section id="covers">
+  <h2>Find album covers online</h2>
+  <p>An album with no picture in its files or beside them can take its cover from the internet. Atheria sends only the artist and album name: first to MusicBrainz, whose sure match gives its front cover from the Cover Art Archive, then to Apple's iTunes search when MusicBrainz finds nothing sure. Covers found are kept in Atheria's own cover cache, so your music folders are never changed unless you ask.</p>
+
+  <h3>Step 1. Turn on the switch, or look up one album</h3>
+  <div class="row">
+    <div>
+      <p>To have albums looked up by themselves, open <b>Settings › Library &amp; folders</b> and turn on <b>Find missing covers online</b> under <b>COVERS</b>. It is off at first; while it is off nothing is sent, except when you ask for one album or press Find all.</p>
+      <p>To look up a single album at any time, right-click its card on <b>Albums</b> (or open the album) and choose <b>Find cover online</b>. This works with the switch off too.</p>
+    </div>
+    <figure><div class="shot"><img src="img/oc-1-switch.webp" alt="Settings, Library and folders, Covers group with the Find missing covers online switch on" loading="lazy"></div><figcaption>Settings › Library &amp; folders › COVERS: the switch and what leaves this PC.</figcaption></figure>
+  </div>
+
+  <h3>Step 2. See what was found</h3>
+  <figure style="margin-top:12px"><div class="shot"><img src="img/oc-2-grid.webp" alt="Albums grid: two albums with found covers, two tagged CHOOSE COVER, one with no cover" loading="lazy"></div>
+  <figcaption>Albums after a look-up. A sure match shows its cover at once (Sunday at the Village Vanguard, Blue Train). Albums with several matches carry a <b>CHOOSE COVER</b> tag (Spirited Away, Kind of Blue). Satie &amp; Compagnie was not found.</figcaption></figure>
+
+  <h3>Step 3. Choose a cover when several match</h3>
+  <div class="row">
+    <div>
+      <p>Click the <b>CHOOSE COVER</b> tag, or right-click the album and pick <b>Choose cover…</b>. The chooser shows each candidate with its title, artist, year, country, number of tracks and format (CD, 12" vinyl and so on).</p>
+      <ul class="plain">
+        <li>Click the cover that is your edition. It is taken at once, and <b>Next album to pick</b> takes you to the next one waiting.</li>
+        <li><b>None of these</b> turns them all down; the album is not looked up again by itself.</li>
+        <li>On <b>Albums</b>, <b>Focus › Cover to pick</b> lists every album waiting for your choice, and <b>Missing cover</b> lists those with none.</li>
+      </ul>
+    </div>
+    <div class="grid" style="margin-top:0;grid-template-columns:minmax(0,2fr) minmax(0,3fr);align-items:start">
+      <figure><div class="shot"><img src="img/oc-4-menu-pick.webp" alt="Album right-click menu with Find cover online and Choose cover" loading="lazy"></div><figcaption>An album waiting for a pick: <b>Choose cover…</b></figcaption></figure>
+      <figure><div class="shot"><img src="img/oc-5-chooser.webp" alt="Choose cover window with three candidate covers of Kind of Blue" loading="lazy"></div><figcaption>The chooser: three editions of Kind of Blue.</figcaption></figure>
+    </div>
+  </div>
+
+  <h3>Step 4. Nothing right? Search with other words</h3>
+  <div class="row flip">
+    <div>
+      <p>When the album was not found, or you turned its covers down, the album page offers <b>Search with my own words…</b>. The chooser opens with the artist and album name in a search box: shorten the title, drop "Remastered" or "Deluxe Edition", or try another artist's name, then press <b>Search</b> (<b>Search again</b> in a chooser that already has candidates). Only the words you type are sent, and they are not kept.</p>
+    </div>
+    <figure><div class="shot"><img src="img/oc-6-search.webp" alt="Choose cover window with the Search with other words box" loading="lazy"></div><figcaption>Search with other words, at the foot of the chooser.</figcaption></figure>
+  </div>
+
+  <h3>Step 5. Keep it in the folder, or take it away</h3>
+  <div class="row">
+    <div>
+      <p>An album showing a cover found online has two more entries, on its right-click menu and its page:</p>
+      <ul class="plain">
+        <li><b>Save cover into folder</b> writes the cover beside the album's files as <code>cover.jpg</code>, so other players see it too. It never writes over a picture already there, and it is greyed for an album in Google Drive or OneDrive.</li>
+        <li><b>Remove found cover</b> takes the cover away; the album is not looked up again by itself.</li>
+      </ul>
+      <figure style="margin-top:14px"><div class="shot"><img src="img/oc-7-album.webp" alt="Album page of Blue Train with its found cover and Save cover into folder" loading="lazy"></div><figcaption>The album page with its found cover, and <b>Save cover into folder</b> at the end of the row.</figcaption></figure>
+    </div>
+    <figure><div class="shot"><img src="img/oc-3-menu-found.webp" alt="Album right-click menu with Find cover online, Save cover into folder and Remove found cover" loading="lazy"></div><figcaption>The menu of an album whose cover was found.</figcaption></figure>
+  </div>
+
+  <h3>Step 6. Do the whole library at once with Find all</h3>
+  <div class="row flip">
+    <div>
+      <p>Open <b>Albums › Manage library › Find missing covers…</b>. Library Maintenance opens on its <b>Covers</b> tab, listing the albums with no cover and those waiting for a pick.</p>
+      <ul class="plain">
+        <li><b>Find all</b> looks them up one after another, a few seconds each, while you keep using the app. Sure matches are taken; the rest wait under <b>TO PICK</b> with <b>Choose cover…</b> beside them.</li>
+        <li>The progress line reads like "Covers: 23 of 87 · 15 found · 4 to pick · 4 not found", with <b>Pause</b>, <b>Continue</b> and <b>Stop</b>.</li>
+        <li>Albums already decided are passed over. Tick <b>Look again at not found</b> to ask again for albums nothing was found for before.</li>
+        <li>For Google Drive and OneDrive albums, Find all first checks which of them already have a cover of their own, without downloading the tracks.</li>
+      </ul>
+    </div>
+    <figure><div class="shot"><img src="img/oc-8-covers-tab.webp" alt="Library Maintenance Covers tab with Find all under way" loading="lazy"></div><figcaption>Library Maintenance › Covers, with Find all under way.</figcaption></figure>
+  </div>
+  <p class="note">Privacy: only the artist and album name (or the words you type) leave your PC. MusicBrainz is asked at most once a second and Apple at most once every three seconds. No file, path or account is sent.</p>
+</section>
+
+<section id="playing">
+  <h2>Playing page</h2>
+  <p>Playing shows the track large: the cover in your chosen style, the now playing card with time, tap and rate, the seven-stage chain row, and Up next. The artist's name opens the artist, and "from <i>album</i>" opens the album. Add to favourites sits under the cover.</p>
+  <h3>Cover styles <span class="tag new">New</span></h3>
+  <p>Pick a style on the cover's right-click menu or in <b>Settings › Playing</b>. Discs and reels turn only while the music plays and stop where they are on Stop; nothing moves when Windows' "Show animations" is off.</p>
+  <div class="scroll"><table>
+    <thead><tr><th>Style</th><th>What it shows</th><th>Its own options</th></tr></thead>
+    <tbody>
+      <tr><td>Cover</td><td>The square cover</td><td></td></tr>
+      <tr><td>Vinyl</td><td>Cover as the record's label</td><td>Record label (cover, or archival label printed from tags), Record speed, Vinyl surface noise</td></tr>
+      <tr><td>Sleeve and vinyl</td><td>Record half out of its sleeve</td><td></td></tr>
+      <tr><td>CD</td><td>Rainbow sheen</td><td></td></tr>
+      <tr><td>Full cover</td><td>Edge to edge, the cover's hue carried across the page</td><td></td></tr>
+      <tr><td>Photo prints</td><td>A stack of prints</td><td></td></tr>
+      <tr><td>Open reel</td><td>Reels and live VU meters, the cover printed on the hubs</td><td>Tape hiss</td></tr>
+      <tr><td>Cassette</td><td>The tape in its deck</td><td>Cassette label (cover, or handwritten paper label), Tape hiss</td></tr>
+      <tr><td>Portable CD</td><td>Cover on the disc</td><td>Portable CD colour</td></tr>
+    </tbody>
+  </table></div>
+  <p><b>Disc speed</b> sets how long a turn takes (12, 20 or 30 s, or Real speed with its Record speed).</p>
+  <div class="grid g2">
+    <figure><div class="shot"><img src="img/deck-reel-dark.webp" alt="Playing page with the Open reel deck, Dark theme" loading="lazy"></div><figcaption>Open reel, Dark. The HISS key lights while tape hiss plays.</figcaption></figure>
+    <figure><div class="shot"><img src="img/deck-vinyl-paper.webp" alt="Playing page with the Vinyl deck, Paper theme" loading="lazy"></div><figcaption>Vinyl, Paper, with the SURFACE key on the plinth.</figcaption></figure>
+    <figure><div class="shot"><img src="img/deck-cassette-white.webp" alt="Playing page with the Cassette deck, White theme" loading="lazy"></div><figcaption>Cassette, White.</figcaption></figure>
+    <figure><div class="shot"><img src="img/deck-cd-dark.webp" alt="Playing page with the Portable CD, Dark theme" loading="lazy"></div><figcaption>Portable CD, Dark.</figcaption></figure>
+  </div>
+  <div class="row" id="noise">
+    <div>
+      <h3>Deck noise: tape hiss and vinyl surface <span class="tag new">New</span></h3>
+      <p>The engine can add the hiss of tape to the Open reel and Cassette, and the surface noise of a record to the Vinyl. Nothing is added with any other style.</p>
+      <ul class="plain">
+        <li>Click the deck's <b>HISS</b> or <b>SURFACE</b> key to turn it on at the level kept, or off. Its amber lamp shows it is on; the L, M, H lamps show the level.</li>
+        <li>Right-click the key, hold it half a second, or click the level lamps for <b>Off</b>, <b>Light</b> (−66 dBFS), <b>Medium</b> (−63 dBFS) or <b>Heavy</b> (−60 dBFS).</li>
+        <li><b>Settings › Playing</b> has the fine level, and for the Vinyl its <b>Crackle</b>, shown as the ticks per second that play.</li>
+        <li>While it plays, the delivery reads "Not bit-exact". It is greyed while a DSD file plays as it is, and on a Wi-Fi player.</li>
+      </ul>
+    </div>
+    <figure><div class="shot"><img src="img/noise-menu-white.webp" alt="Vinyl surface level menu: Off, Light, Medium, Heavy" loading="lazy"></div><figcaption>The SURFACE key's level menu on the Vinyl.</figcaption></figure>
+  </div>
+  <div class="row flip">
+    <div>
+      <h3>Seek bar waveform <span class="tag new">New</span></h3>
+      <p>In <b>Settings › Playing › Seek bar</b>, <b>Waveform</b> shows how loud the track is along its length, drawn as 960 thin bars on a seek bar that grows with the window.</p>
+      <ul class="plain">
+        <li><b>Waveform for cloud tracks</b> measures a cloud track from its stream as it plays; no copy is kept.</li>
+        <li><b>Complete in the background</b> fetches the parts a play did not bring, at most 300 MB an hour and 1 GB a day, paused on a metered connection.</li>
+        <li><b>While playing high rates</b>: <b>Measure slowly</b> during play, or <b>Wait for Stop</b> for the safest sound.</li>
+      </ul>
+    </div>
+    <figure><div class="shot"><img src="img/settings-playing-white.webp" alt="Settings, Playing page with cover style tiles, vinyl surface, disc speed and seek bar" loading="lazy"></div><figcaption>Settings › Playing: the nine style tiles, Record label, Vinyl surface with Surface and Crackle, Disc speed and Seek bar.</figcaption></figure>
+  </div>
+</section>
+
+<section id="queue">
+  <h2>Queue and playlists</h2>
+  <div class="row">
+    <div>
+      <p>Open the Queue with <b>Queue</b> on the front panel. Every row has a cover. Albums played together show a header over their tracks; in a mixed queue each row shows the track first and its album after it, on one line. Drag the panel's left edge to widen it.</p>
+      <ul class="plain">
+        <li><b>Add files…</b> and <b>Add folder…</b> read CUE sheets too.</li>
+        <li><b>Save as playlist…</b> keeps the queue as a playlist. Right-click a row, an album or the track playing for <b>Add to a playlist</b> or <b>New playlist…</b>.</li>
+        <li><b>Wander</b>, at the top, plays on with a similar album when the queue ends. It passes over DSD-only albums.</li>
+        <li><b>Gapless between files</b> (Settings › Playback, off at first) plays one file into the next with no gap when their formats match. A file at another rate, or native DSD, opens with a short gap; tracks of one CUE file always play on.</li>
+      </ul>
+      <figure style="margin-top:16px"><div class="shot"><img src="img/add-playlist-white.webp" alt="Add to a playlist menu from a Queue row" loading="lazy"></div><figcaption>Add to a playlist, from a Queue row.</figcaption></figure>
+    </div>
+    <div class="grid" style="margin-top:0">
+      <figure><div class="shot"><img src="img/queue-album-dark.webp" alt="Queue of two albums with headers and a cover on every row, Dark theme" loading="lazy"></div><figcaption>Two albums played whole, in Dark: each album's header over its tracks, a cover on every row. The cloud icon marks a cloud track not yet kept.</figcaption></figure>
+      <figure><div class="shot"><img src="img/queue-mixed-paper.webp" alt="Mixed queue, one line per track with its album, Paper theme" loading="lazy"></div><figcaption>A mixed queue in Paper: one line per track, the track first and its album after it.</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section id="sound">
+  <h2>Sound Personalization</h2>
+  <p>Open <b>Sound Personalization</b> from the navigation pane. At the top are the presets; under them the signal chain, a click on any stage opening its controls; the Output card shows the tap, filter, modulator, device and meters.</p>
+  <figure style="margin-top:18px"><div class="shot"><img class="lt" src="img/sound-white.webp" alt="Sound Personalization page, White" loading="lazy"><img class="dk" src="img/sound-dark.webp" alt="Sound Personalization page, Dark" loading="lazy"></div>
+  <figcaption>Presets, the Oversample, Quantize and Output cards, then the signal flow from Input to Output.</figcaption></figure>
+  <h3>Presets and Hold to compare</h3>
+  <p>Five built-in presets (<b>Direct</b>, <b>Pure DSD256</b>, <b>IEM room</b>, <b>AI remaster</b>, <b>R-2R NOS</b>) and up to eight of your own. Once a setting differs, the preset reads "· modified" with <b>Save</b>; <b>+ New</b> keeps the settings under a new name. Right-click one of yours to rename or delete it.</p>
+  <p><b>Hold to compare</b> (or hold <kbd>C</kbd>) bypasses Input to Harmonics and plays at the chain's loudness, so you hear what the chain does without it being louder.</p>
+  <h3>The seven stages</h3>
+  <div class="scroll"><table>
+    <thead><tr><th>Stage</th><th>What it does</th><th>Controls</th></tr></thead>
+    <tbody>
+      <tr><td>0 Input</td><td>Headroom before processing, in 64-bit float with a peak guard</td><td>Headroom −9 to 0 dB</td></tr>
+      <tr><td>1 Spatial</td><td>Moves the sound out of your head for headphones and IEMs</td><td>Crossfeed, Speaker angle 20° to 60°, Room reflections, BRIR room and its wet mix</td></tr>
+      <tr><td>1b Headphone EQ</td><td>Corrects your headphones with an AutoEQ or Equalizer APO ParametricEQ.txt</td><td>Load, Curve (AutoEQ or APO), Safe preamp, band editor, Compare</td></tr>
+      <tr><td>2 Harmonics</td><td>High-frequency harmonic restorer</td><td>Intensity</td></tr>
+      <tr><td>3 Oversample</td><td>Polyphase sinc oversampler; Total taps shows the filter length for the chosen tap</td><td>Tap, Filter</td></tr>
+      <tr><td>4 Quantize</td><td>CRFB delta-sigma modulator for the DSD taps</td><td>5th or 7th order, Native DSD</td></tr>
+      <tr><td>5 Output</td><td>Device, DAC window, verdict, buffer and true-peak meters</td><td>Device, Meters</td></tr>
+    </tbody>
+  </table></div>
+  <div class="grid g2">
+    <figure><div class="shot"><img class="lt" src="img/stage-spatial-white.webp" alt="Spatial stage controls with soundstage picture" loading="lazy"><img class="dk" src="img/stage-spatial-dark.webp" alt="Spatial stage controls, dark" loading="lazy"></div><figcaption>Spatial: crossfeed, speaker angle and room, beside the soundstage picture.</figcaption></figure>
+    <figure><div class="shot"><img class="lt" src="img/stage-eq-white.webp" alt="Headphone EQ stage" loading="lazy"><img class="dk" src="img/stage-eq-dark.webp" alt="Headphone EQ stage, dark" loading="lazy"></div><figcaption>Headphone EQ with a loaded profile.</figcaption></figure>
+    <figure><div class="shot"><img class="lt" src="img/stage-oversample-white.webp" alt="Oversample card with taps and filter" loading="lazy"><img class="dk" src="img/stage-oversample-dark.webp" alt="Oversample card, dark" loading="lazy"></div><figcaption>Oversample: the seven taps and the filter.</figcaption></figure>
+    <figure><div class="shot"><img class="lt" src="img/stage-quantize-white.webp" alt="Quantize and Output cards with true-peak meters" loading="lazy"><img class="dk" src="img/stage-quantize-dark.webp" alt="Quantize and Output cards, dark" loading="lazy"></div><figcaption>Quantize and Output, with the stereo true-peak meters.</figcaption></figure>
+  </div>
+  <h3 id="taps">Output taps</h3>
+  <div class="scroll"><table>
+    <thead><tr><th>Tap</th><th>Sends</th><th>From a 44.1 kHz track</th><th>From a 96 kHz track</th></tr></thead>
+    <tbody>
+      <tr><td class="k">A</td><td>Native PCM, the track's own rate</td><td class="k">44.1 kHz</td><td class="k">96 kHz</td></tr>
+      <tr><td class="k">B</td><td>Hi-res PCM 2x</td><td class="k">88.2 kHz</td><td class="k">192 kHz</td></tr>
+      <tr><td class="k">C</td><td>Hi-res PCM 4x</td><td class="k">176.4 kHz</td><td class="k">384 kHz</td></tr>
+      <tr><td class="k">D</td><td>DXD 8x</td><td class="k">352.8 kHz</td><td class="k">768 kHz</td></tr>
+      <tr><td class="k">E</td><td>DSD64 over DoP</td><td class="k">2.8224 MHz</td><td>cannot carry 96 kHz</td></tr>
+      <tr><td class="k">F</td><td>DSD128 over DoP</td><td class="k">5.6448 MHz</td><td class="k">6.144 MHz</td></tr>
+      <tr><td class="k">G</td><td>DSD256 over DoP</td><td class="k">11.2896 MHz</td><td class="k">12.288 MHz</td></tr>
+    </tbody>
+  </table></div>
+  <h3>Filters</h3>
+  <p>The filter applies to every oversampled tap (B to G). All three are linear-phase sinc filters; they differ in where and how steeply they cut. Figures are for 44.1 kHz input.</p>
+  <div class="scroll"><table>
+    <thead><tr><th>Filter</th><th>First stage</th><th>Flat to</th><th>Delay</th><th>Use it when</th></tr></thead>
+    <tbody>
+      <tr><td>Standard</td><td class="k">207 taps</td><td class="k">20 kHz</td><td class="k">1.34 ms</td><td>The default; light on the CPU</td></tr>
+      <tr><td>Brick-wall</td><td class="k">865 taps</td><td class="k">21 kHz</td><td class="k">5.08 ms</td><td>No image left above Nyquist; best value for hi-res files</td></tr>
+      <tr><td>Extreme</td><td class="k">8993 taps</td><td class="k">21.95 kHz</td><td class="k">51.2 ms</td><td>A 100 Hz transition; heaviest, best at 44.1 and 48 kHz</td></tr>
+    </tbody>
+  </table></div>
+  <h3>Native DSD</h3>
+  <p>With <b>Native DSD</b> off (the default), a DSD file is decoded and modulated afresh on the DSD tap of its own rate, through every stage. With it on, the file goes to the DAC as it is, bit-perfect over DoP, and no stage touches it. A flip while playing takes effect at once.</p>
+  <h3>Meters</h3>
+  <p><b>Stereo true peak</b> shows IN and OUT for left and right in 1 dB segments, amber from −6 and red from −3 dBTP, with the badge <b>CLEAN</b>, <b>NEAR</b> or <b>CLIPPED ×N</b> (click to reset). They now work for a Wi-Fi player too. The <b>Meters</b> switch turns them off.</p>
+</section>
+
+<section id="output">
+  <h2>Output</h2>
+  <div class="row">
+    <div>
+      <p><b>Settings › Sound &amp; output</b> lists the output devices (ASIO and Windows audio), the Wi-Fi players and speakers, and Native DSD. Each device says how it is sent: exclusive, shared by Windows, or PCM only.</p>
+      <ul class="plain">
+        <li><b>USB DAC over ASIO</b> carries every tap, DSD as DoP. The driver stays open 10 s after a Play, so the next track at the same rate starts without a relock.</li>
+        <li><b>Windows audio (WASAPI)</b> carries PCM.</li>
+        <li><b>Bluetooth</b> plays at 48 kHz; Windows picks the codec, and it is never bit-perfect.</li>
+        <li><b>Wi-Fi players and Google Cast speakers</b> (off at first): UPnP/DLNA streamers and Cast speakers join the picker with their volume, the cover and their own buttons. Cloud tracks stream to them as they arrive.</li>
+      </ul>
+      <h3>The rate light</h3>
+      <p>A lamp before the DAC's rate lights in the colour Chord's DACs use:</p>
+      <p>
+        <span class="chip"><i style="background:#e53935"></i>44.1</span> &nbsp;<span class="chip"><i style="background:#fb8c00"></i>48</span> &nbsp;<span class="chip"><i style="background:#fdd835"></i>88.2</span> &nbsp;<span class="chip"><i style="background:#43a047"></i>96</span> &nbsp;<span class="chip"><i style="background:#4fc3f7"></i>176.4</span> &nbsp;<span class="chip"><i style="background:#1e63d6"></i>192</span> &nbsp;<span class="chip"><i style="background:#d81b9a"></i>352.8</span> &nbsp;<span class="chip"><i style="background:#7e3fd6"></i>384</span> &nbsp;<span class="chip"><i style="background:#c7a6f5"></i>705.6</span> &nbsp;<span class="chip"><i style="background:#d8c8f0"></i>768</span> &nbsp;<span class="chip"><i style="background:#ffffff"></i>DSD</span>
+      </p>
+    </div>
+    <figure><div class="shot"><img src="img/sound-output-white.webp" alt="Settings, Sound and output with devices and Wi-Fi players" loading="lazy"></div><figcaption>Settings › Sound &amp; output: devices, then Wi-Fi players and speakers.</figcaption></figure>
+  </div>
+  <div class="row flip" id="tapmenu">
+    <div>
+      <h3>Quick tap menu</h3>
+      <p>Click the tap badge in the front panel's output window, or on Playing, for the seven taps without leaving the page. A tap the output or the track cannot carry is greyed.</p>
+      <p>If the DAC refuses a tap (DSD256 on a DAC that takes DSD128 at most), the music steps down to the highest tap it takes, and a notice says so for 5 seconds.</p>
+    </div>
+    <figure><div class="shot"><img class="lt" src="img/tap-menu-white.webp" alt="Quick tap menu, Tap A to Tap G" loading="lazy"><img class="dk" src="img/tap-menu-dark.webp" alt="Quick tap menu, dark" loading="lazy"></div><figcaption>The quick tap menu, Tap G ticked.</figcaption></figure>
+  </div>
+</section>
+
+<section id="look">
+  <h2>Appearance</h2>
+  <div class="row">
+    <div>
+      <p><b>Settings › Appearance</b> (called Look before) holds the theme and every look choice, each with a small live example.</p>
+      <ul class="plain">
+        <li><b>Theme</b>: As Windows, White, Dark or Paper.</li>
+        <li><b>Theme Accent</b>, per theme: White has Lapis or Sand; Dark has Lapis, Matcha, Amaryllis, Teal or Sand; Paper has Matcha, Bright matcha, Deep matcha or Sand. White also has the <b>Tap menu row</b> look.</li>
+        <li><b>Surface</b> <span class="tag new">New</span>: Flat, or <b>Materials</b>: paper, stone, porcelain, wood and solid keys (Paper); cotton paper, marble, porcelain (White); slate, basalt, tenmoku (Dark). Under Materials pick a Preset, each material, the Texture strength, and how large covers hang (Print, or an Oak, Walnut or Gilt frame).</li>
+        <li><b>Front panel</b>: Classic or Hi-fi.</li>
+        <li><b>Album cover background</b>: the playing cover, blurred, behind every page, with a <b>Card background</b> strength.</li>
+        <li><b>Accent follows the rate light</b>: the accent takes the colour of the rate sent to the DAC.</li>
+        <li><b>Interface size</b> <span class="tag new">New</span>: Auto (larger as the window grows past 1600 × 900, up to 200 %), or 100, 125, 150 or 200 %.</li>
+      </ul>
+    </div>
+    <figure><div class="shot"><img class="lt" src="img/appearance-white.webp" alt="Settings, Appearance page, White" loading="lazy"><img class="dk" src="img/appearance-dark.webp" alt="Settings, Appearance page, Dark" loading="lazy"></div><figcaption>Settings › Appearance: Theme &amp; Layout, then Mini player.</figcaption></figure>
+  </div>
+  <div class="grid g2">
+    <figure><div class="shot"><img src="img/materials-albums-dark.webp" alt="Albums with the Materials surface, Dark" loading="lazy"></div><figcaption>Materials in Dark: slate ground and basalt slabs.</figcaption></figure>
+    <figure><div class="shot"><img src="img/materials-playing-white.webp" alt="Playing with the Materials surface, White" loading="lazy"></div><figcaption>Materials in White: cotton paper and marble.</figcaption></figure>
+  </div>
+</section>
+
+<section id="mini">
+  <h2>Mini player</h2>
+  <p>Press <kbd>Ctrl</kbd>+<kbd>M</kbd>, or the key beside Minimise, to shrink the window to the mini player and back. In Settings › Appearance › Mini player choose its style (Plain, Portable CD or Vinyl), its Motion (Interactive turns the disc and lets you drag the tone arm; Still moves nothing), <b>Always on top</b> and <b>Glass</b>. Its Queue key opens the Queue beside it.</p>
+  <div class="grid g3" style="align-items:start">
+    <figure><div class="shot"><img src="img/mini-vinyl-queue-white.webp" alt="Mini player Vinyl with the Queue beside it" loading="lazy"></div><figcaption>Vinyl with the Queue beside it.</figcaption></figure>
+    <figure><div class="shot"><img src="img/mini-cd-dark.webp" alt="Mini player Portable CD" loading="lazy"></div><figcaption>Portable CD.</figcaption></figure>
+    <figure><div class="shot"><img src="img/mini-plain-dark.webp" alt="Mini player Plain" loading="lazy"></div><figcaption>Plain.</figcaption></figure>
+  </div>
+</section>
+
+<section id="link">
+  <h2>PC &amp; phone link</h2>
+  <div class="row">
+    <div>
+      <p>In <b>Settings › PC &amp; phone link</b>, off at first and on private networks only.</p>
+      <ul class="plain">
+        <li><b>Phone link</b>: turn on "Let Atheria on your phone control this PC". On the phone, open Play on › Pair a PC and scan the QR code or type the code; a code lasts five minutes. Paired phones are listed with Remove.</li>
+        <li>A paired phone's <b>Control PC</b> shows the PC's Now playing and Albums, and works its queue, sound, playlists, volume, Wander, sleep timer and Headphone EQ switch. It can wake a sleeping PC, and <b>Copy to this phone</b> copies a PC album exactly.</li>
+        <li><b>Phone remote</b>: any phone's browser opens the address shown and types the PIN.</li>
+        <li>While this PC is muted, a phone cannot raise its volume.</li>
+      </ul>
+    </div>
+    <figure><div class="shot"><img class="lt" src="img/phone-link-white.webp" alt="PC and phone link settings with QR code" loading="lazy"><img class="dk" src="img/phone-link-dark.webp" alt="PC and phone link settings with QR code, dark" loading="lazy"></div><figcaption>The QR code and code for pairing, paired phones, and the phone remote.</figcaption></figure>
+  </div>
+</section>
+
+<section id="android">
+  <h2>The Android app</h2>
+  <p>The phone runs the same engine as the PC and shares its library, queue, cloud and Wi-Fi code. The bottom bar keeps the playing track in view; the side panel (☰) holds Theme, Sleep timer and the main pages.</p>
+  <div class="grid g6 phone">
+    <figure><div class="shot"><img src="img/and-home-dark-p.webp" alt="Android Home, Dark" loading="lazy"></div><figcaption><span class="tag real">Real</span> Home: Continue listening, Continue from your PC, Recently played.</figcaption></figure>
+    <figure><div class="shot"><img src="img/and-albums-white-p.webp" alt="Android Albums, White" loading="lazy"></div><figcaption><span class="tag real">Real</span> Albums with sources, Sort and Focus.</figcaption></figure>
+    <figure><div class="shot"><img src="img/and-album-dark-p.webp" alt="Android album page" loading="lazy"></div><figcaption><span class="tag real">Real</span> An album: Play now, Shuffle, Play next, Add to queue.</figcaption></figure>
+    <figure><div class="shot"><img src="img/and-playing-dark-p.webp" alt="Android Playing with waveform seek bar" loading="lazy"></div><figcaption><span class="tag real">Real</span> Playing, with the waveform seek bar and DR.</figcaption></figure>
+    <figure><div class="shot"><img src="img/and-sound-dark-p.webp" alt="Android Sound sheet" loading="lazy"></div><figcaption><span class="tag real">Real</span> Sound: presets, output, the 7-stage chain.</figcaption></figure>
+    <figure><div class="shot"><img src="img/and-home-white-p.webp" alt="Android Home, White" loading="lazy"></div><figcaption><span class="tag real">Real</span> Home in White.</figcaption></figure>
+  </div>
+  <figure style="margin-top:20px"><div class="shot"><img class="lt" src="img/and-albums-white-l.webp" alt="Android Albums sideways" loading="lazy"><img class="dk" src="img/and-albums-dark-l.webp" alt="Android Albums sideways, dark" loading="lazy"></div><figcaption><span class="tag real">Real</span> On its side the phone shows twice the covers a row, on its own Albums and on Albums on the PC.</figcaption></figure>
+  <div class="row half">
+    <div>
+      <h3>Output and taps</h3>
+      <ul class="plain">
+        <li>Android's own audio: speaker, wired headphones, Bluetooth, or a USB DAC as PCM.</li>
+        <li><b>USB exclusive</b> (Settings › Sound &amp; output, off at first): the app drives the USB DAC with its own driver, bit-perfect, at full scale. DSD64 to DSD256 over DoP play on this route only.</li>
+        <li>Give your DAC a name of your own: its page has <b>Rename</b> and <b>Use the DAC's own name</b>. <span class="tag new">New</span></li>
+        <li><b>Gapless between files</b> <span class="tag new">New</span>; a G sign on Playing shows it is on. A call or another app taking audio lets the output go.</li>
+        <li>Wi-Fi players and Google Cast speakers under <b>Play on</b>.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>New on the phone</h3>
+      <ul class="plain">
+        <li><b>Audiophile Home</b>: a Home preset with a Signal path card, then Hi-Res, DSD, Best dynamic range and CUE album rows. Pick it in Edit Home.</li>
+        <li><b>Sleep timer</b> and <b>Theme</b> in the side panel.</li>
+        <li><b>Interface size</b> 80, 90, 100 or 110 %, for DAPs with small screens.</li>
+        <li><b>Theme Accent</b> per theme, including Aqua on White, and a <b>Materials</b> surface.</li>
+        <li><b>Favourite icon</b>: a heart, a thumbs-up or a tea cup.</li>
+        <li>A time bubble over the seek bar while you drag it.</li>
+      </ul>
+    </div>
+  </div>
+  <h3>Home-screen widgets</h3>
+  <p>The widgets follow the app's theme and accent. <b>Settings › Appearance › Widget background</b> chooses App theme or Glass. <span class="tag new">New</span></p>
+  <div class="grid g4" style="align-items:end">
+    <figure><img src="img/widget-cassette.webp" alt="Cassette widget" loading="lazy"><figcaption>Cassette</figcaption></figure>
+    <figure><img src="img/widget-record.webp" alt="Record widget" loading="lazy"><figcaption>Record</figcaption></figure>
+    <figure><img src="img/widget-reel.webp" alt="Open reel widget" loading="lazy"><figcaption>Open reel</figcaption></figure>
+    <figure><img src="img/widget-cd.webp" alt="CD widget" loading="lazy"><figcaption>CD</figcaption></figure>
+  </div>
+  <div class="grid g2" style="align-items:end">
+    <figure><img src="img/widget-player.webp" alt="Player widget" loading="lazy"><figcaption>Player</figcaption></figure>
+    <figure><img src="img/widget-pc.webp" alt="PC control widget" loading="lazy"><figcaption>Control PC</figcaption></figure>
+  </div>
+  <p class="note">Not on the phone yet: Convert to disk, BRIR rooms, and a volume of its own on USB direct.</p>
+</section>
+
+<section id="settings">
+  <h2>Settings map</h2>
+  <div class="row">
+    <div class="scroll" style="margin:0"><table>
+      <thead><tr><th>Section</th><th>What is there</th></tr></thead>
+      <tbody>
+        <tr><td>Playback</td><td>Real-time audio, Performance mode (which CPUs), Parallel Execution, Gapless between files</td></tr>
+        <tr><td>Sound &amp; output</td><td>Output device, Rescan audio devices, Wi-Fi players, Native DSD</td></tr>
+        <tr><td>Library &amp; folders</td><td>Library folders, Google Drive, OneDrive, Other devices (Continue), Backup</td></tr>
+        <tr><td>Appearance</td><td>Theme, Theme Accent, Surface, Front panel, Album cover background, rate-light accent, Interface size, Mini player</td></tr>
+        <tr><td>Playing</td><td>Cover style, Disc speed, labels, deck noise, Seek bar and waveform</td></tr>
+        <tr><td>PC &amp; phone link</td><td>Phone link, paired phones, Phone remote</td></tr>
+        <tr><td>Log</td><td>The engine's and the clouds' records, filtered by All, Cloud or Output; Copy and Clear</td></tr>
+        <tr><td>About</td><td>Licences, version and build; the build chip opens What's new</td></tr>
+      </tbody>
+    </table></div>
+    <figure><div class="shot"><img class="lt" src="img/settings-index-white.webp" alt="Settings index" loading="lazy"><img class="dk" src="img/settings-index-dark.webp" alt="Settings index, dark" loading="lazy"></div><figcaption>The Settings index: each row says how things stand.</figcaption></figure>
+  </div>
+</section>
+
+<section id="help">
+  <h2>Troubleshooting</h2>
+  <div class="scroll"><table>
+    <thead><tr><th>You see</th><th>What to do</th></tr></thead>
+    <tbody>
+      <tr><td>The verdict reads <b>Mixed by Windows</b> or <b>Adapted</b></td><td>Choose the DAC's ASIO entry, or a WASAPI exclusive one, in Settings › Sound &amp; output.</td></tr>
+      <tr><td>DSD256 stutters now and then</td><td>In Settings › Playback turn on Real-time audio and Parallel Execution; try the Standard filter; watch Dropouts and Late in the meter bridge.</td></tr>
+      <tr><td>A tap stepped down with a notice</td><td>The DAC does not take that tap. It comes back on a DAC that does.</td></tr>
+      <tr><td>Play says the DAC "isn't answering"</td><td>A DAC just plugged in is retried for about 3 s. Replug it, or pick it again in the device list.</td></tr>
+      <tr><td>An AutoEQ file was refused</td><td>Use the ParametricEQ.txt, not GraphicEQ.txt, with up to 20 filters, the same for both ears.</td></tr>
+      <tr><td>The HISS or SURFACE key is greyed</td><td>Deck noise does not play with native DSD or on a Wi-Fi player.</td></tr>
+      <tr><td>The window is cramped on a small screen</td><td>Set Interface size to 100 %, and close the navigation pane to its rail.</td></tr>
+      <tr><td>A test build says it will stop</td><td>Install the newest tester build; your library and settings are kept.</td></tr>
+    </tbody>
+  </table></div>
+  <p>For a report, open the build number in the title bar and press <b>Copy build info</b>, and copy the Log from Settings › Log; e-mail addresses and sign-in secrets are masked there.</p>
+</section>
+
+</main>
+<footer class="wrap">Atheria Studio 2.0 user manual · edition of 5 December 2026 · ASIO® is a trademark of Steinberg Media Technologies GmbH.</footer>
+</body>
+</html>

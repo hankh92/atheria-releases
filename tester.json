@@ -1,13 +1,18 @@
 {
   "feed": 1,
   "channel": "tester",
-  "build": 370,
-  "notes": "The new update prompt and the Check for updates icon",
+  "build": 371,
+  "notes": "Check for updates in Settings, a centred update prompt, and the wave download bar",
   "files": {
+    "windows-x64": {
+      "url": "https://github.com/hankh92/Atheria-test/releases/download/build-371/atheria-studio-v2.0.0-build371-windows-amd64-portable.zip",
+      "size": 29347012,
+      "sha256": "18a566d35dee932cccbe4159428c46592c326227bf38c3cb40626c0b53dcc6b2"
+    },
     "android-arm64": {
-      "url": "https://github.com/hankh92/atheria-releases/releases/download/build-370/atheria-studio-build370-android-arm64.apk",
+      "url": "https://github.com/hankh92/Atheria-test/releases/download/build-371/atheria-studio-build371-android-arm64.apk",
       "size": 200921042,
-      "sha256": "5f29940266fe1f1b577ea280b2bbe693397c40292c8aefcc0cb1fefd8aba0dc2"
+      "sha256": "11dd20af0cbf3642a980c82d018d3d494dad470073539424cc9e8da6813d7a4d"
     }
   }
 }

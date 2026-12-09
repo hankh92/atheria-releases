@@ -1,8 +1,8 @@
 # Atheria Studio releases
 
-Builds of Atheria Studio and their update feeds. This repository holds no source.
+Public releases of Atheria Studio and their update feed. This repository holds no source.
 
-- `tester.json` and `tester.json.minisig`: the tester channel's update feed and its minisign signature. The apps read
-  them from this branch and take a feed only when its signature checks with the key built into them.
-- The packages are the assets of each release `build-N`.
-- `manual/`: the user manual for Windows and Android (`manual/index.html` with its pictures in `manual/img/`).
+- Release builds will read `release.json` and `release.json.minisig` from this branch, and their packages will be the
+  assets of each release `build-N`.
+- Tester builds, their feed and their packages are in [Atheria-test](https://github.com/hankh92/Atheria-test).
+- **[User manual](manual/README.md)** for Windows and Android: read it right here on GitHub (`manual/README.md`), or as a web page (`manual/index.html`); its pictures are in `manual/img/`.
